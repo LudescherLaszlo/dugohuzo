@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Dugóhúzó</string>
+    <string name="rides">Rides</string>
+    <string name="chatRoom">ChatRoom</string>
+    <string name="groups">Groups</string>
+    <string name="creategroup">CreateGroup</string>
+    <string name="add">Add</string>
+    <string name="user_profile">UserProfile</string>
+    <string name="signup">SignUp</string>
+    <string name="login">LogIn</string>
+    <string name="home">Home</string>
+
+    <string name="uniri">Uniri</string>
+    <string name="kozpont">Központ</string>
+    <string name="kovesdomb">Kövesdomb</string>
+    <string name="kornisa">Kornisa</string>
+    <string name="aleea">Aleea</string>
+    <string name="belvedere">Belvedere</string>
+    <string name="meggyesfalva">Meggyesfalva</string>
+    <string name="budai">Budai</string>
+    <string name="tudor">Tudor</string>
+    <string name="ady">Ady</string>
+    <string name="start">Where are you starting from?</string>
+    <string name="to">Where are you going to?</string>
+
+    <string name="email">email</string>
+    <string name="password">password</string>
+    <string name="dont_have_account">Do not have an account?\nClick here to sign up</string>
+    <string name="name">name</string>
+    <string name="already_have_account">Already have an account?\nClick here to login</string>
+    <string name="welcome_back">Welcome</string>
+    <string name="empty" />
+    <string name="logout">logout</string>
+</resources>

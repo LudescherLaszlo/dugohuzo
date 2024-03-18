@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "239673186593",
+    "firebase_url": "https://dugohuzo-840bb-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "dugohuzo-840bb",
+    "storage_bucket": "dugohuzo-840bb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:239673186593:android:14408b420bd672e00a0660",
+        "android_client_info": {
+          "package_name": "com.example.dugohuzo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "239673186593-6pi18v3ct9jo9otit83v25t1t6u8dtb8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAI3smkxwYCuCuZN79RCV66xqnBaULnWjI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "239673186593-6pi18v3ct9jo9otit83v25t1t6u8dtb8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
