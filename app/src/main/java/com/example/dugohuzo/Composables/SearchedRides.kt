@@ -1,39 +1,21 @@
 package com.example.dugohuzo.Composables
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material.*
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.*
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.ClickableText
-import androidx.compose.material.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
+import com.example.dugohuzo.ViewModels.AuthViewModel
 
-import com.example.dugohuzo.Groups.Group
-import com.example.dugohuzo.Groups.GroupsDataState
-import com.example.dugohuzo.Groups.GroupsViewModel
-import com.example.dugohuzo.Groups.SearchViewModel
 import com.example.dugohuzo.data.*
-import com.example.dugohuzo.screens.GroupList
-import com.example.dugohuzo.screens.ListPerson
-import com.example.dugohuzo.screens.PersonsList
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -79,6 +61,7 @@ fun SearchedRidesDialog(
 
                         SearchedRidesList(
                             authViewModel,
+                            viewModel,
                             foundRides as MutableList<Ride>,
                             isSearching,
 
@@ -135,11 +118,12 @@ fun SearchedRidesDialog(
 }
 @Composable
 fun SearchedRidesList (
-    authViewModel:AuthViewModel,
+    authViewModel: AuthViewModel,
+    viewModel: RidesViewModel,
     foundRides:MutableList<Ride>,
     isSearching: Boolean,
 
-) {
+    ) {
 
     if (isSearching) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -152,6 +136,7 @@ fun SearchedRidesList (
 
         RideList(
             authViewModel = authViewModel,
+            viewModel= viewModel,
             rides = foundRides
         )
 

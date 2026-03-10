@@ -1,7 +1,7 @@
 package com.example.dugohuzo.Chat.dugohuzo.data
 
-import com.example.dugohuzo.Chat.data.Person
-import com.example.dugohuzo.Chat.data.Resource
+import com.example.dugohuzo.data.Person
+import com.example.dugohuzo.Chat.auth.Resource
 import com.example.dugohuzo.data.AuthRepository
 import com.example.dugohuzo.data.utils.await
 import com.google.firebase.auth.FirebaseAuth

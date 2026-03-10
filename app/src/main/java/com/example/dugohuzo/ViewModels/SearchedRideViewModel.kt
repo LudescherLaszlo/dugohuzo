@@ -1,9 +1,11 @@
-package com.example.dugohuzo.data
+package com.example.dugohuzo.ViewModels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dugohuzo.Composables.ListGroup
-import com.example.dugohuzo.Groups.Group
+import com.example.dugohuzo.data.Group
+import com.example.dugohuzo.data.FromOrToEnum
+import com.example.dugohuzo.data.Quarter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import java.time.LocalDate

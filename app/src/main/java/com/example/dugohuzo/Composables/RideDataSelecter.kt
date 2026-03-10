@@ -2,13 +2,8 @@ package com.example.dugohuzo.Composables
 
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material.*
@@ -27,12 +22,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
-import com.example.dugohuzo.Groups.Group
 import com.example.dugohuzo.R
-import com.example.dugohuzo.data.DugohuzoViewModel
+import com.example.dugohuzo.data.RideDataSelecterViewModel
 import com.example.dugohuzo.data.Quarter
-import com.example.dugohuzo.data.Ride
 import com.example.dugohuzo.data.*
 import com.vanpra.composematerialdialogs.MaterialDialog
 import com.vanpra.composematerialdialogs.datetime.date.datepicker
@@ -209,7 +201,6 @@ fun UserProfileOpener(
         verticalArrangement = Arrangement.Top
     ) {
         IconButton(modifier = Modifier.size(32.dp),
-       // then(Modifier.size(64.dp)),
             onClick =  navToUserProfile
         ) {
             Icon(
@@ -226,7 +217,7 @@ fun UserProfileOpener(
 }
 @Composable
 fun DarkModeIcon(
-    viewModel: DugohuzoViewModel,
+    viewModel: RideDataSelecterViewModel,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -256,7 +247,7 @@ fun DarkModeIcon(
 fun DateAndTimePicker (
     updatePickedDate:(LocalDate)->Unit,
     updatePickedTime:(LocalTime)->Unit,
-    viewModel: DugohuzoViewModel
+    viewModel: RideDataSelecterViewModel
 ) {
     val dateDialogState = rememberMaterialDialogState()
     val timeDialogState = rememberMaterialDialogState()
@@ -310,7 +301,7 @@ fun DateAndTimePicker (
             positiveButton(text = "Ok") {
                 Toast.makeText(
                     context,
-                    formattedDate,
+                    "date picked",
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -325,6 +316,7 @@ fun DateAndTimePicker (
             }
         ) {
             updatePickedDate(it)
+
         }
     }
     MaterialDialog(
@@ -333,7 +325,7 @@ fun DateAndTimePicker (
             positiveButton(text = "Ok") {
                 Toast.makeText(
                     context,
-                    formattedTime,
+                    "time picked",
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -349,8 +341,17 @@ fun DateAndTimePicker (
             // colors = TimePickerDefaults.colors(activeBackgroundColor = Color.Red)
         ) {
             updatePickedTime(it)
+            Toast.makeText(
+                context,
+                deleteEndOfString(it.toString(),5),
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
+}
+fun deleteEndOfString(text: String, position: Int): String {
+    // Return the substring from the beginning of the string to the provided position (exclusive)
+    return text.substring(0, position)
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -502,209 +503,10 @@ fun FromAndToPicker (
     }
 }
 
-
-
-//<><><><><><<><><><><><><><>><><><><>RIDE_COMPOSABLES<><><><><><><><><><><><><><><><><><><><><><><><><><>
-
-
-@Composable
-fun RideList(
-    authViewModel: AuthViewModel,
-    rides: MutableList<Ride>,
-    modifier: Modifier = Modifier
-) {
-
-            LazyColumn(
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-            ) {
-                items(
-                    rides.filter {
-                            seeable(it.groups,authViewModel.currentUser!!.email.toString())
-                        }
-
-                ) { ride ->
-                       RideListItem(
-                           ride,
-                           modifier = Modifier.fillMaxWidth()
-                       )
-                   }
-
-            }
-
-}
-
-fun seeable(groups:List<Group>?, currentUserEmail:String):Boolean {
-    var seeable = false
-    if(groups!=null)
-    {
-        groups.forEach() { group ->
-            if (group.members.find { it.email == currentUserEmail } != null) {
-                seeable = true
-            }
-        }
-    }
-    else
-    {
-        seeable = true
-    }
-    return seeable
-}
-
-
-@Composable
-fun RideListItem(ride: Ride, modifier: Modifier = Modifier) {
-    var expanded by remember { mutableStateOf(false) }
-    Card(
-        elevation = 4.dp,
-        modifier = modifier.padding(8.dp)
-    ) {
-        Column(
-            modifier=Modifier
-                .animateContentSize ( animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioLowBouncy,
-                    stiffness = Spring.StiffnessLow
-                )
-
-                )
-
-
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp)
-            ) {
-                
-                Column() {
-                    Text(text = "From: " + stringResource(id = ride.startingP.title))
-                    Text(text = "To: " + stringResource(id = ride.endingP.title))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ){
-                        Icon(
-                            painterResource(id = R.drawable.person),
-                            "contentDescription",
-                            tint = MaterialTheme.colors.secondary,
-                            modifier = Modifier.height(16.dp)
-                        )
-
-                        Text(text = ride.uploaderName.toString())
-                    }
-                    
-                }
-                Spacer(modifier = Modifier.width(32.dp))
-                Column(){
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ){
-                        Icon(
-                            painterResource(id = R.drawable.seat),
-                            "contentDescription",
-                            tint = Color.White,
-                            modifier = Modifier.height(16.dp)
-                        )
-
-                        Text(text = ride.emptyPlaces.toString())
-                    }
-
-                        Column(){
-                            Text(text = ride.startingDateStr!!)
-                            Text(text = ride.startingTimeStr!!)
-                        }
-
-
-
-                }
-                /*Text(
-
-                    text =  ride.emptyPlaces.toString() + "   "
-                        + stringResource(id = ride.startingP.title) + " ->     " + stringResource(id = ride.endingP.title)+"\n     "
-                     + ride.startingDate + "    "+ ride.startingTime,
-                modifier = Modifier.weight(1f)
-                    )
-                    
-                 */
-                Spacer(Modifier.weight(1f))
-                RideItemButton(
-                    expanded = expanded,
-                    onClick = { expanded = !expanded },
-                )
-            }
-            if(expanded) {
-                RideDes(ride.startingPDes, ride.endingPDes)
-            }
-
-        }
-    }
-}
-@Composable
-private fun RideItemButton(
-    expanded:Boolean,
-    onClick:()->Unit,
-    modifier: Modifier=Modifier
-) {
-    IconButton(onClick = onClick) {
-        Icon(
-             if(expanded) {
-               painterResource(id = R.drawable.expandless)
-            } else {
-                painterResource(id = R.drawable.expandmore)
-            },
-            tint = MaterialTheme.colors.secondary,
-            contentDescription = null
-        )
-
-    }
-}
-
-@Composable
-fun RideDes(
-    startingPDes: String?,
-    endingPDes: String?,
-    modifier: Modifier = Modifier
-) {
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ){
-        Column(
-            modifier = modifier.padding(
-                start = 16.dp,
-                top = 8.dp,
-                bottom = 16.dp,
-                end = 16.dp
-            )
-        ) {
-            Text(
-                text = startingPDes.toString(),
-                style = MaterialTheme.typography.body1,
-            )
-            Text(
-                text = endingPDes.toString(),
-                style = MaterialTheme.typography.body1
-            )
-            Row(
-
-            ){
-                Spacer(Modifier.weight(1f))
-                Button(onClick = { /*TODO*/ }) {
-                    Text(text = "reserve ride")
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-            }
-        }
-
-    }
-}
 @Composable
 fun TopSection(
     navToUserProfile:()->Unit,
-    viewModel: DugohuzoViewModel
+    viewModel: RideDataSelecterViewModel
 ){
     Row(
         Modifier.fillMaxWidth(),

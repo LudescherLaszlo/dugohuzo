@@ -3,8 +3,6 @@ package com.example.dugohuzo.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
-import androidx.compose.*
-import java.util.*
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -12,22 +10,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
+import com.example.dugohuzo.ViewModels.AuthViewModel
 import com.example.dugohuzo.Composables.*
-import com.example.dugohuzo.Groups.Group
+import com.example.dugohuzo.data.Group
+import com.example.dugohuzo.ViewModels.SearchedRideViewModel
 import com.example.dugohuzo.data.*
 import com.example.dugohuzo.searchViewModel
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun StartScreen(
-    authViewModel:AuthViewModel,
+    authViewModel: AuthViewModel,
     ridesViewModel: RidesViewModel,
-    viewModel: DugohuzoViewModel,
+    viewModel: RideDataSelecterViewModel,
     navToUserProfile:()->Unit,
-    searchedRideViewModel:SearchedRideViewModel,
+    searchedRideViewModel: SearchedRideViewModel,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -64,9 +60,10 @@ fun StartScreen(
             )
 
             Spacer(modifier = Modifier.height(16.dp))
+
             DateAndTimePicker(
-                updatePickedDate = { viewModel.updatePickedDate(it) },
-                updatePickedTime = { viewModel.updatePickedTime(it) },
+                updatePickedDate = { searchedRideViewModel.updatePickedDate(it) },
+                updatePickedTime = { searchedRideViewModel.updatePickedTime(it) },
                 viewModel = viewModel
             )
 
@@ -149,12 +146,8 @@ fun StartScreen(
                                 emptyPlaces = pickedSeats,
                                 startingP = from,
                                 endingP = to,
-                                startingTimeStr = DateTimeFormatter
-                                    .ofPattern("MMM dd yyyy")
-                                    .format(pickedDate),
-                                startingDateStr = DateTimeFormatter
-                                    .ofPattern("hh:mm")
-                                    .format(pickedTime)
+                                startingDateStr = pickedDate.toString(),
+                                startingTimeStr = deleteEndOfString(pickedTime.toString(),5)
                             )
                         )
                         ridesViewModel.changeSearchedRidesDialogState()

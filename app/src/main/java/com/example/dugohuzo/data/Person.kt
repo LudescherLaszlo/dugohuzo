@@ -1,4 +1,4 @@
-package com.example.dugohuzo.Chat.data
+package com.example.dugohuzo.data
 
 data class Person(
     var id:String="",

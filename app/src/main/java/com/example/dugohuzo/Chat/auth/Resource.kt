@@ -1,4 +1,4 @@
-package com.example.dugohuzo.Chat.data
+package com.example.dugohuzo.Chat.auth
 
 
 sealed class Resource<out R> {

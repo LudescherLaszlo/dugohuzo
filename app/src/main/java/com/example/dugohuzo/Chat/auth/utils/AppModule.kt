@@ -1,4 +1,4 @@
-package com.example.dugohuzo.Chat
+package com.example.dugohuzo.Chat.auth.utils
 
 import com.example.dugohuzo.Chat.dugohuzo.data.AuthRepositoryImpl
 import com.example.dugohuzo.data.AuthRepository

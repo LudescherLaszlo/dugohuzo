@@ -9,11 +9,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.database.ChildEventListener
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ktx.getValue
+import com.google.firebase.firestore.auth.User
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -23,7 +25,7 @@ import kotlinx.coroutines.launch
 class RidesViewModel: ViewModel() {
 
     //------------------------------------------------------------------------------------------------------
-    //SearchRidesDialok
+    //SearchRidesDialog
 
 
     private val _searchedRidesDialogState = MutableStateFlow<Boolean>(false)
@@ -82,10 +84,41 @@ class RidesViewModel: ViewModel() {
 
     //-----------------------------------------------------------------------------------------------
 
+    // reserve ride
+
+    private val _isOpenReserveDialog = MutableStateFlow(false)
+    val isOpenReserveDialog: StateFlow<Boolean> get() = _isOpenReserveDialog
+
+    private val _reservedRide = MutableStateFlow<Ride?>(null)
+    val reservedRide: StateFlow<Ride?> get() = _reservedRide
+
+    fun openReserveDialog(ride:Ride)
+    {
+        _isOpenReserveDialog.value=!_isOpenReserveDialog.value
+        _reservedRide.value=ride
+
+    }
+    fun closeReserveDialog()
+    {
+        _isOpenReserveDialog.value=!_isOpenReserveDialog.value
+
+    }
+
+    fun reserveRide(ride: Ride?, user: FirebaseUser) {
+        if(ride!=null) {
+
+            ride.emptyPlaces--
+           // ride.reservers?.add(user)
 
 
+            //val database = FirebaseDatabase.getInstance().reference
 
 
+            //database.child("Rides").child(ride).setValue(ride)
+        }
+
+    }
+    //-------------------------------------------------------------------------------------------
 
     private val _rides = MutableStateFlow<MutableList<Ride>>(mutableListOf())
     val rides: StateFlow<MutableList<Ride>> get() = _rides
@@ -113,6 +146,7 @@ class RidesViewModel: ViewModel() {
 
         val ridesRef = FirebaseDatabase.getInstance().getReference("Rides")
         response.value = RidesDataState.Loading
+
         val childEventListener = object : ChildEventListener {
             override fun onChildAdded(dataSnapshot: DataSnapshot, previousChildName: String?) {
                 Log.d(ContentValues.TAG, "onChildAdded:" + dataSnapshot.key!!)

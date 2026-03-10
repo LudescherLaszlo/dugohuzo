@@ -1,6 +1,6 @@
 package com.example.dugohuzo.screens
 
-import com.example.dugohuzo.Chat.data.Person
+import com.example.dugohuzo.data.Person
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -12,12 +12,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
-import com.example.dugohuzo.Groups.Group
+import com.example.dugohuzo.ViewModels.AuthViewModel
+import com.example.dugohuzo.data.Group
 import com.example.dugohuzo.Groups.SearchViewModel
 import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.firestore.auth.User
-import kotlinx.coroutines.flow.filter
 
 @Composable
 fun CreateGroupScreen(

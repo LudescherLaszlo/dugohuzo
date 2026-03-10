@@ -12,11 +12,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
+import com.example.dugohuzo.ViewModels.AuthViewModel
 import com.example.dugohuzo.Composables.*
-import com.example.dugohuzo.Groups.Group
-import com.example.dugohuzo.Groups.GroupsViewModel
-import com.example.dugohuzo.data.DugohuzoViewModel
+import com.example.dugohuzo.data.Group
+import com.example.dugohuzo.ViewModels.GroupsViewModel
+import com.example.dugohuzo.data.RideDataSelecterViewModel
 import com.example.dugohuzo.data.Quarter
 import com.example.dugohuzo.data.Ride
 import com.example.dugohuzo.searchViewModel
@@ -24,13 +24,12 @@ import com.example.dugohuzo.searchViewModel
 import com.google.firebase.database.FirebaseDatabase
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun AddScreen(
     authViewModel: AuthViewModel,
     groupsViewModel: GroupsViewModel,
-    viewModel: DugohuzoViewModel,
+    viewModel: RideDataSelecterViewModel,
     navToUserProfile:()->Unit,
     modifier: Modifier = Modifier
 ) {
@@ -237,16 +236,8 @@ fun addRide(
 
     val database = FirebaseDatabase.getInstance().reference
 
-
-
-
-    val dateString =  DateTimeFormatter
-        .ofPattern("MMM dd yyyy")
-        .format(startingDate)
-
-    val timeString =DateTimeFormatter
-        .ofPattern("HH:mm")
-        .format(startingTime)
+    val dateString =  startingDate.toString()
+    val timeString = deleteEndOfString(startingTime.toString(), 5)
 
     val ride = Ride(
         id = id,

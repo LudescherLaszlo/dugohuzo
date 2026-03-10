@@ -2,28 +2,15 @@ package com.example.dugohuzo.screens
 
 
 
-import android.content.Context
-import android.os.Bundle
-import android.util.Log
-import android.widget.Toast
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.materialIcon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
+import com.example.dugohuzo.ViewModels.AuthViewModel
 import com.example.dugohuzo.Composables.RideList
 import com.example.dugohuzo.data.RidesDataState
 import com.example.dugohuzo.data.RidesViewModel
-import com.example.dugohuzo.data.*
-
-
-
 
 
 @Composable
@@ -59,9 +46,14 @@ fun SetData(
         is RidesDataState.Success -> {
             RideList(
                 authViewModel = authViewModel,
+                viewModel = viewModel,
                 rides = result.data,
                 modifier = modifier
             )
+
+
+
+
         }
         is RidesDataState.Failure -> {
             Box(
@@ -87,6 +79,7 @@ fun SetData(
         }
     }
 }
+
 
 
 

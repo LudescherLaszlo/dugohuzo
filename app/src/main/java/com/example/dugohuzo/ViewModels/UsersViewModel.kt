@@ -1,4 +1,4 @@
-package com.example.dugohuzo.Chat.data
+package com.example.dugohuzo.Chat.auth
 
 import android.content.ContentValues
 import android.util.Log
@@ -6,6 +6,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.dugohuzo.data.Person
 import com.google.firebase.database.ChildEventListener
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError

@@ -7,22 +7,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.collectAsState
-import com.example.dugohuzo.Groups.Group
+import com.example.dugohuzo.data.Group
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
-import com.example.dugohuzo.Composables.RideList
+import com.example.dugohuzo.ViewModels.AuthViewModel
 import com.example.dugohuzo.Composables.TopSection
-import com.example.dugohuzo.Composables.UserProfileOpener
 import com.example.dugohuzo.Groups.GroupsDataState
 import com.example.dugohuzo.Groups.SearchViewModel
-import com.example.dugohuzo.data.DugohuzoViewModel
-import com.example.dugohuzo.data.RidesDataState
-import com.example.dugohuzo.data.RidesViewModel
+import com.example.dugohuzo.data.RideDataSelecterViewModel
 
 @Composable
 fun GroupsScreen(
@@ -30,7 +24,7 @@ fun GroupsScreen(
     authViewModel: AuthViewModel,
     viewModel:SearchViewModel,
     navToChatRoomScreen:()->Unit,
-    darkModeViewModel: DugohuzoViewModel,
+    darkModeViewModel: RideDataSelecterViewModel,
     modifier: Modifier
 ) {
     Card(
@@ -158,7 +152,7 @@ fun GroupList(
 }
 @Composable
 fun GroupListItem(
-    group:Group,
+    group: Group,
     modifier: Modifier = Modifier
 ) {
 

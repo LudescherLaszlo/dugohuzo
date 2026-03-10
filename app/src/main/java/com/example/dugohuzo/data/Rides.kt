@@ -1,14 +1,9 @@
 package com.example.dugohuzo.data
 
+import android.util.Log
 import androidx.annotation.StringRes
-import com.example.dugohuzo.Groups.Group
 import com.example.dugohuzo.R
 import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.database.IgnoreExtraProperties
-import com.google.firebase.firestore.auth.User
-import java.time.Duration
-import java.time.LocalDate
-import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 //@IgnoreExtraProperties
@@ -24,10 +19,10 @@ data class Ride(
     val uploaderName: String?="",
     val uploaderEmail: String="",
     val groups:List<Group>?=null,
-    val reservers:List<User>?=null
+    val reservers:MutableList<FirebaseUser>?=null
 
 ) {
-    fun doesMatchSearchQuery(
+    fun     doesMatchSearchQuery(
         searchedRide: SearchedRide
     ): Boolean {
         var placesMatch = false
@@ -37,6 +32,7 @@ data class Ride(
         }
 
         var timeMatch = false
+        Log.d( "date log",startingDateStr+"  "+searchedRide.startingDateStr+"  "+searchedRide.startingTimeStr)
 
         val formatter = DateTimeFormatter.ofPattern("HH:mm")
         /*val startingTime = LocalTime.parse(startingTimeStr, formatter)
@@ -48,19 +44,20 @@ data class Ride(
         if(
             startingDateStr.equals(searchedRide.startingDateStr) //&&
             //duration<=  maxDuration
+
         ) {
             timeMatch = true
         }
 
         var seatMatch = false
-        if(emptyPlaces>=searchedRide.emptyPlaces) {
+        if(emptyPlaces >= searchedRide.emptyPlaces) {
             seatMatch = true
         }
 
         if(
-            placesMatch&&
-            timeMatch&&
-           seatMatch
+            placesMatch &&
+            timeMatch &&
+            seatMatch
         ) {
             return true
         }
@@ -95,6 +92,9 @@ data class SearchedRide(
     val groups:List<Group>?=null
 
 )
+
+
+
 
 
 

@@ -1,7 +1,6 @@
 package com.example.dugohuzo.data
 
 import androidx.lifecycle.ViewModel
-import com.example.dugohuzo.Groups.Group
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.coroutines.flow.*
@@ -11,7 +10,7 @@ enum class FromOrToEnum() {
     TO
 }
 
-class DugohuzoViewModel: ViewModel() {
+class RideDataSelecterViewModel: ViewModel() {
 
 
 

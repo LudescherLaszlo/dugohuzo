@@ -4,14 +4,10 @@ package com.example.dugohuzo
 
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -22,29 +18,24 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.dugohuzo.Chat.ui.auth.AuthViewModel
+import com.example.dugohuzo.ViewModels.AuthViewModel
 //import com.example.dugohuzo.ui.theme.Chat.LoginScreen.LogInScreen
 //import com.example.dugohuzo.ui.theme.Chat.SignUpScreen.SignUpScreen
-import com.example.dugohuzo.data.DugohuzoViewModel
+import com.example.dugohuzo.data.RideDataSelecterViewModel
 import com.example.dugohuzo.data.RidesViewModel
 import com.example.dugohuzo.screens.*
-import androidx.activity.viewModels
-import androidx.compose.foundation.background
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.layout.ContentScale
-import com.example.dugohuzo.Chat.data.UsersViewModel
+import com.example.dugohuzo.Chat.auth.UsersViewModel
 import com.example.dugohuzo.Chat.ui.auth.LoginScreen
 import com.example.dugohuzo.Chat.ui.auth.SignupScreen
-import com.example.dugohuzo.Chat.ui.home.HomeScreen
-import com.example.dugohuzo.Groups.GroupsViewModel
+import com.example.dugohuzo.Chat.ui.home.AuthHomeScreen
+import com.example.dugohuzo.ViewModels.GroupsViewModel
 import com.example.dugohuzo.Groups.SearchViewModel
-import com.example.dugohuzo.data.SearchedRideViewModel
+import com.example.dugohuzo.ViewModels.SearchedRideViewModel
 
 
-val viewModel = DugohuzoViewModel()
+val viewModel = RideDataSelecterViewModel()
 val ridesViewModel = RidesViewModel()
 val searchViewModel = SearchViewModel()
 val usersViewModel = UsersViewModel()
@@ -125,7 +116,7 @@ fun DugohuzoApp(
                         )
             }
             composable(route = DugohuzoScreen.ChatRoom.name) {
-                ChatRoomScreen(
+                SelectGroupMembersScreen(
                     navToCreateGroupScreen = {navController.navigate(DugohuzoScreen.CreateGroup.name)},
                     userViewModel = usersViewModel,
                     viewModel =searchViewModel,
@@ -185,7 +176,7 @@ fun DugohuzoApp(
                 )
             }
             composable(DugohuzoScreen.Home.name) {
-                HomeScreen(
+                AuthHomeScreen(
                     viewModel = authViewModel,
                     navController = navController,
                     modifier
@@ -215,7 +206,7 @@ fun DugohuzoBottomNav(
         navigateUp: () -> Unit,*/
     authViewModel: AuthViewModel,
     navController: NavHostController,
-        modifier: Modifier = Modifier
+    modifier: Modifier = Modifier
 ) {
 
     val context = LocalContext.current
@@ -255,23 +246,22 @@ fun DugohuzoBottomNav(
                     //label = { Text(item) },
                     selected = selectedItem == index,
                     onClick = {
+                        if(authViewModel.currentUser==null) {
+
+                            Toast.makeText(
+                                context,
+                                "Log in to use the app",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                        else {
                         selectedItem = index
                         when (index) {
                             0 -> navController.navigate(DugohuzoScreen.Rides.name)
                             1 -> navController.navigate(DugohuzoScreen.Start.name)
-                            2 -> if(authViewModel.currentUser!=null){
-                                navController.navigate(DugohuzoScreen.Groups.name)
-                            }
-                            else
-                            {
-                                Toast.makeText(
-                                    context,
-                                    "You are not logged in",
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
+                            2 -> navController.navigate(DugohuzoScreen.Groups.name)
                             3 -> navController.navigate(DugohuzoScreen.Add.name)
-                            else -> {}
+                            }
                         }
                     }
                 )

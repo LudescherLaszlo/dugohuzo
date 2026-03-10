@@ -1,4 +1,4 @@
-package com.example.dugohuzo.Chat.ui.auth
+package com.example.dugohuzo.ViewModels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,7 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import com.example.dugohuzo.Chat.data.Resource
+import com.example.dugohuzo.Chat.auth.Resource
 import com.example.dugohuzo.data.AuthRepository
 import javax.inject.Inject
 

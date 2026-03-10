@@ -1,6 +1,4 @@
-package com.example.dugohuzo.Groups
-
-import com.example.dugohuzo.Chat.data.Person
+package com.example.dugohuzo.data
 
 data class Group(
     var id:String="",
@@ -16,7 +14,6 @@ data class Group(
 
              */
         )
-
         return matchingCombinations.any {
             it.contains(query, ignoreCase = true)
         }

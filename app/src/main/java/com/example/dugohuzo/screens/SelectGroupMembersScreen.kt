@@ -1,33 +1,24 @@
 package com.example.dugohuzo.screens
 
-import android.widget.Toast
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.*
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.dugohuzo.Chat.data.Person
-import com.example.dugohuzo.Chat.data.UsersDataState
-import com.example.dugohuzo.Chat.data.UsersViewModel
+import com.example.dugohuzo.data.Person
+import com.example.dugohuzo.Chat.auth.UsersDataState
+import com.example.dugohuzo.Chat.auth.UsersViewModel
 import com.example.dugohuzo.Groups.SearchViewModel
-import org.intellij.lang.annotations.JdkConstants.HorizontalAlignment
 
 
 @Composable
-fun ChatRoomScreen(
+fun SelectGroupMembersScreen(
     navToCreateGroupScreen:()->Unit,
     userViewModel: UsersViewModel,
     viewModel: SearchViewModel,

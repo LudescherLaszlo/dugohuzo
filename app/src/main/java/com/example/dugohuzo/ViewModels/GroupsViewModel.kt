@@ -1,8 +1,9 @@
-package com.example.dugohuzo.Groups
+package com.example.dugohuzo.ViewModels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dugohuzo.Composables.ListGroup
+import com.example.dugohuzo.data.Group
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 

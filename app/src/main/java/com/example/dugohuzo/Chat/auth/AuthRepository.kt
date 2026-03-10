@@ -1,6 +1,6 @@
 package com.example.dugohuzo.data
 
-import com.example.dugohuzo.Chat.data.Resource
+import com.example.dugohuzo.Chat.auth.Resource
 import com.google.firebase.auth.FirebaseUser
 
 interface AuthRepository {

@@ -6,8 +6,8 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.dugohuzo.Chat.data.Person
-import com.example.dugohuzo.data.Ride
+import com.example.dugohuzo.data.Group
+import com.example.dugohuzo.data.Person
 import com.example.dugohuzo.screens.ListPerson
 import com.google.firebase.database.ChildEventListener
 import com.google.firebase.database.DataSnapshot
@@ -84,7 +84,7 @@ class SearchViewModel: ViewModel() {
     fun updateGroups(groups: MutableList<Group> ) {
         _groups.value = groups
     }
-    fun addNewPersonToUsers(group: Group ) {
+    fun addNewPersonToUsers(group: Group) {
         _groups.value.add(group)
     }
 
